@@ -1,0 +1,28 @@
+{
+  "title": "Manhwa Chapter Sample — Hinglish Audio + English Subtitles",
+  "version": "2.1.0",
+  "voice": "hi-IN-MadhurNeural",
+  "rate": "+7%",
+  "pitch": "+2Hz",
+  "lead": 0.28,
+  "outro": 1.6,
+  "gap": 0.16,
+  "music": "dark",
+  "sources": [
+    "Series Title — Chapter/Episode N"
+  ],
+  "lines": [
+    {
+      "text": "भाई, कई सालों तक humans ने underground डंजन्स के खिलाफ एक खतरनाक war लड़ी,",
+      "caps": "FOR *DECADES | FOUGHT A *BRUTAL WAR"
+    },
+    {
+      "text": "और आखिर में ऊपर वाले soldiers यह जंग जीत गए।",
+      "caps": "SURFACE *TROOPS | CLAIMED *VICTORY"
+    },
+    {
+      "text": "पर उसका बस एक simple rule था, अंदर कुछ भी हो, gun मत चलाना।",
+      "caps": "SIMPLE *RULE | NEVER *SHOOT HERE"
+    }
+  ]
+}
