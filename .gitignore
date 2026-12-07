@@ -1,0 +1,17 @@
+# Generated media, temporary frame dumps & copyrighted source strips
+*.mp4
+*.mp3
+*.wav
+renders/
+review/frames_raw/
+review/sheet_raw/
+review/*.jpg
+assets/*.jpg
+assets/*.png
+data/*.json
+data/*.txt
+data/tts_cache/
+!script.sample.json
+__pycache__/
+*.pyc
+.DS_Store
