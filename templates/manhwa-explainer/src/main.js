@@ -1,17 +1,23 @@
 import { W, H, setCtx, ctx, clamp } from './core/lib.js';
 import { T, loadTiming } from './core/timing.js';
 import { buildCaptions, drawCaption, captionList } from './core/captions.js';
-import { buildShots, ASSETS } from './shots.js';
+import { buildShots } from './shots.js';
 
 const cv = document.getElementById('cv');
 setCtx(cv.getContext('2d'));
 const OP = (window.OP = { ready: false });
 
+// Replace with your episode's cleaned plate filenames (without .jpg)
+const ASSET_NAMES = [
+  'p01_intro',
+  'p02_reveal',
+];
+
 function loadImg(name) {
   return new Promise((res, rej) => {
     const img = new Image();
     img.onload = () => res([name, img]);
-    img.onerror = () => rej(new Error(`Failed to load assets/${name}.jpg`));
+    img.onerror = () => rej(new Error(`Failed to load ${name}.jpg`));
     img.src = `assets/${name}.jpg`;
   });
 }
@@ -67,19 +73,21 @@ function draw(t) {
 (async () => {
   try {
     await document.fonts.load('900 100px Inter');
+    await document.fonts.load('800 80px Inter');
     const script = await (await fetch('script.json', { cache: 'no-store' })).json();
     await loadTiming();
     buildCaptions(script);
 
-    const pairs = await Promise.all((ASSETS || []).map(loadImg));
+    const pairs = await Promise.all(ASSET_NAMES.map(loadImg));
     const imgs = Object.fromEntries(pairs);
-
     const { shots, cues, meta } = buildShots(imgs);
     shots.sort((a, b) => a.at - b.at);
-    OP._shots = shots; OP.script = script;
+    OP._shots = shots;
+    OP.script = script;
+    OP._cues = cues;
+    OP._meta = meta;
     OP.duration = () => T.dur;
     OP.draw = draw;
-    OP.frame = (t, q = 0.92) => { draw(t); return cv.toDataURL('image/jpeg', q); };
     OP.shots = () => shots.map((s, i) => ({
       id: s.id, at: +s.at.toFixed(3),
       end: +(i < shots.length - 1 ? shots[i + 1].at : T.dur).toFixed(3), note: s.note || '',
@@ -90,6 +98,14 @@ function draw(t) {
     }));
     OP.cues = () => cues.slice().sort((a, b) => a.t - b.t);
     OP.meta = () => meta || {};
+    OP.frame = (t, q = 0.92) => {
+      draw(t);
+      return cv.toDataURL('image/jpeg', q);
+    };
+    draw(0);
     OP.ready = true;
-  } catch (e) { OP.bootError = String(e && e.stack || e); console.error(e); }
+  } catch (err) {
+    OP.error = String(err && err.stack ? err.stack : err);
+    console.error(err);
+  }
 })();

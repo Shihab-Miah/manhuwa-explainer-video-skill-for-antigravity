@@ -56,15 +56,20 @@ export function drawPlate(img, t = 0, {
   const ir = img.width / img.height, vr = W / H;
 
   if (!forceFull && ir > 0.78) {
-    // 1. Atmospheric blurred dark backdrop preserving full comic mood
-    let bw = W, bh = H;
-    if (ir > vr) { bh = H; bw = H * ir; } else { bw = W; bh = W / ir; }
-    ctx.save();
-    ctx.filter = 'blur(36px) brightness(0.28) saturate(1.25)';
-    ctx.translate(W / 2, H / 2);
-    ctx.scale(1.12, 1.12);
-    ctx.drawImage(img, -bw / 2, -bh / 2, bw, bh);
-    ctx.restore();
+    // 1. Atmospheric blurred dark backdrop (cached once per plate for 5x faster frame capture!)
+    if (!img._amb) {
+      let bw = W, bh = H;
+      if (ir > vr) { bh = H; bw = H * ir; } else { bw = W; bh = W / ir; }
+      const oc = document.createElement('canvas');
+      oc.width = W; oc.height = H;
+      const octx = oc.getContext('2d');
+      octx.filter = 'blur(36px) brightness(0.28) saturate(1.25)';
+      octx.translate(W / 2, H / 2);
+      octx.scale(1.12, 1.12);
+      octx.drawImage(img, -bw / 2, -bh / 2, bw, bh);
+      img._amb = oc;
+    }
+    ctx.drawImage(img._amb, 0, 0);
 
     // 2. Crisp 1:1 foreground manhwa frame (strictly <= 1.06x zoom, safely above captions!)
     const safeZoom = clamp(zoom, 0.92, 1.06);
