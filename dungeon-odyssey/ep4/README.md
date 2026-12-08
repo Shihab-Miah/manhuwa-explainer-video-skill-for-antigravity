@@ -1,9 +1,8 @@
 # Episode 4 — *Rank 2 Naga Nest, Cute Workers & Choosing Potential*
 
 - **Source:** Tapas Official `episode/2766772` (`79` vertical strips)
-- **Rendered Video File:** `DungeonOdyssey_Ep4_Manhwa_Hindi_V2.1.0_20261208_0207.mp4` (`126.77 s` / `3,803 frames`, `38.35 MB`, `1080x1920`, `30 fps`, H.264 + AAC)
+- **Local Output Spec:** `DungeonOdyssey_Ep4_Manhwa_Hindi_V2.1.0_20261208_0207.mp4` (`126.77 s` / `3,803 frames`, `38.35 MB`, `1080x1920`, `30 fps`, H.264 + AAC)
 - **Voice & Format:** `hi-IN-MadhurNeural` (`+7%`, `+2Hz`) conversational Hinglish + English subtitles (`36` cues, `35` shots, `41` sharpened plates)
-- **Google Drive Backup:** `<!-- Paste Drive Share Link -->` *Pending upload from `/sdcard/Download/DungeonOdyssey_Videos/DungeonOdyssey_Ep4_Manhwa_Hindi_V2.1.0_20261208_0207.mp4`*
 - **Included Files:** [`index.html`](index.html), [`script.json`](script.json), [`crops.json`](crops.json), [`src/main.js`](src/main.js), [`src/shots.js`](src/shots.js)
 
 ## Story Summary

@@ -1,9 +1,8 @@
 # Episode 5 — *Hero-Rank Dominique & The Appraiser Confrontation*
 
 - **Source:** Tapas Official `episode/2766774` (`70` vertical strips)
-- **Rendered Video File:** `DungeonOdyssey_Ep5_Manhwa_Hindi_V2.1.0_20261208_0230.mp4` (`152.17 s` / `4,565 frames`, `42.00 MB`, `1080x1920`, `30 fps`, H.264 + AAC)
+- **Local Output Spec:** `DungeonOdyssey_Ep5_Manhwa_Hindi_V2.1.0_20261208_0230.mp4` (`152.17 s` / `4,565 frames`, `42.00 MB`, `1080x1920`, `30 fps`, H.264 + AAC)
 - **Voice & Format:** `hi-IN-MadhurNeural` (`+7%`, `+2Hz`) conversational Hinglish + English subtitles (`34` cues, `33` shots, `34` sharpened plates)
-- **Google Drive Backup:** `<!-- Paste Drive Share Link -->` *Pending upload from `/sdcard/Download/DungeonOdyssey_Videos/DungeonOdyssey_Ep5_Manhwa_Hindi_V2.1.0_20261208_0230.mp4`*
 - **Included Files:** [`index.html`](index.html), [`script.json`](script.json), [`crops.json`](crops.json), [`src/main.js`](src/main.js), [`src/shots.js`](src/shots.js)
 
 ## Story Summary

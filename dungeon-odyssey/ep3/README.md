@@ -1,9 +1,8 @@
 # Episode 3 — *Throne Synchronization & Two Rare Down Gems*
 
 - **Source:** Tapas Official `episode/2766769` (`79` vertical strips)
-- **Rendered Video File:** `DungeonOdyssey_Ep3_Manhwa_Hindi_V2.1.0_20261208_0148.mp4` (`148.57 s` / `4,457 frames`, `42.12 MB`, `1080x1920`, `30 fps`, H.264 + AAC)
+- **Local Output Spec:** `DungeonOdyssey_Ep3_Manhwa_Hindi_V2.1.0_20261208_0148.mp4` (`148.57 s` / `4,457 frames`, `42.12 MB`, `1080x1920`, `30 fps`, H.264 + AAC)
 - **Voice & Format:** `hi-IN-MadhurNeural` (`+7%`, `+2Hz`) conversational Hinglish + English subtitles (`38` cues, `36` shots, `37` sharpened plates)
-- **Google Drive Backup:** `<!-- Paste Drive Share Link -->` *Pending upload from `/sdcard/Download/DungeonOdyssey_Videos/DungeonOdyssey_Ep3_Manhwa_Hindi_V2.1.0_20261208_0148.mp4`*
 - **Included Files:** [`index.html`](index.html), [`script.json`](script.json), [`crops.json`](crops.json), [`src/main.js`](src/main.js), [`src/shots.js`](src/shots.js)
 
 ## Story Summary

@@ -1,8 +1,7 @@
 # Episode 1 — *The Dungeon Baby & The Hidden Naga Altar*
 
 - **Source:** Tapas Official `episode/2763329` (`138` vertical strips)
-- **Rendered Video File:** `DungeonOdyssey_Ep1_Manhwa_Hindi_V2.0.0_20261208_0015.mp4` (`160.27 s` / `4,808 frames`, `60.46 MB`, `1080x1920`, `30 fps`, H.264 + AAC)
-- **Google Drive Backup:** `<!-- Paste Drive Share Link -->` *Pending upload from `/sdcard/Download/DungeonOdyssey_Videos/DungeonOdyssey_Ep1_Manhwa_Hindi_V2.0.0_20261208_0015.mp4`*
+- **Local Output Spec:** `DungeonOdyssey_Ep1_Manhwa_Hindi_V2.0.0_20261208_0015.mp4` (`160.27 s` / `4,808 frames`, `60.46 MB`, `1080x1920`, `30 fps`, H.264 + AAC)
 - **Included Files:** [`index.html`](index.html), [`script.json`](script.json) *(updated V2.1 conversational Hinglish)*, [`src/main.js`](src/main.js), [`src/shots.js`](src/shots.js)
 
 ## Story Summary

@@ -1,9 +1,8 @@
 # Episode 2 — *The Naga King & The Missing Wedding Cash*
 
 - **Source:** Tapas Official `episode/2766767` (`87` vertical strips)
-- **Rendered Video File:** `DungeonOdyssey_Ep2_Manhwa_Hindi_V2.1.0_20261208_0126.mp4` (`199.77 s` / `5,993 frames`, `53.77 MB`, `1080x1920`, `30 fps`, H.264 + AAC)
+- **Local Output Spec:** `DungeonOdyssey_Ep2_Manhwa_Hindi_V2.1.0_20261208_0126.mp4` (`199.77 s` / `5,993 frames`, `53.77 MB`, `1080x1920`, `30 fps`, H.264 + AAC)
 - **Voice & Format:** `hi-IN-MadhurNeural` (`+7%`, `+2Hz`) conversational Hinglish + English subtitles (`44` cues, `42` shots, `38` sharpened plates)
-- **Google Drive Backup:** `<!-- Paste Drive Share Link -->` *Pending upload from `/sdcard/Download/DungeonOdyssey_Videos/DungeonOdyssey_Ep2_Manhwa_Hindi_V2.1.0_20261208_0126.mp4`*
 - **Included Files:** [`index.html`](index.html), [`script.json`](script.json), [`crops.json`](crops.json), [`src/main.js`](src/main.js), [`src/shots.js`](src/shots.js)
 
 ## Story Summary
