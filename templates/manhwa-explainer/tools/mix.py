@@ -199,6 +199,9 @@ LEVEL = dict(
     swishDeep=-17, riser=-13, shutter=-12, footsteps=-14,
     celloLow=-14, zap=-11, bloodSlash=-9, stoneGrind=-11, nagaBell=-12,
     slam=-9, thud=-10, gun=-11, roar=-9, blade=-13, crack=-10, crunch=-10, heartbeat=-8,
+    ear_step_stone=-13, ear_rock_crack=-10, ear_door_thud=-11, ear_breath_rise=-12,
+    ear_whoosh_fast=-14, ear_blade_shine=-12, ear_ui_tick=-15, ear_heavy_drop=-9,
+    ear_thunder_bed=-16,
 )
 
 
@@ -261,6 +264,27 @@ def load_audio(f):
     return np.frombuffer(out, dtype=np.float32).reshape(-1, 2).astype(np.float64)
 
 
+def load_audio_mono(f: Path) -> np.ndarray:
+    out = subprocess.run(
+        ["ffmpeg", "-v", "error", "-i", str(f), "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"],
+        capture_output=True, check=True,
+    ).stdout
+    return np.frombuffer(out, dtype=np.float32).astype(np.float64)
+
+
+def load_earshot_cache() -> dict:
+    cache = {}
+    root = P.resolve()
+    for d in (root.parent / "sfx_bank", root / "data/earshot_sfx"):
+        if d.is_dir():
+            for wf in d.glob("*.wav"):
+                cache[f"ear_{wf.stem}"] = load_audio_mono(wf)
+    return cache
+
+
+earshot_cache = load_earshot_cache()
+
+
 mix = np.zeros((N, 2))
 vf = P / "data/narration.wav"
 voice = None
@@ -285,12 +309,18 @@ mix += np.stack([m, m], 1) * db(-23.0) * duck[:, None]
 amb = build_ambience()
 mix += np.stack([amb, amb * 0.95], 1) * db(-25.0) * duck[:, None]
 
+ear_count = 0
 for c in cj["cues"]:
-    fn = FX.get(c["type"])
-    if not fn:
+    ctype = c["type"]
+    if ctype in earshot_cache:
+        x = earshot_cache[ctype].copy()
+        ear_count += 1
+    elif ctype in FX:
+        x = FX[ctype](**({"d": c["dur"]} if c.get("dur") else {}))
+    else:
         continue
-    x = fn(**({"d": c["dur"]} if c.get("dur") else {}))
-    x = lp(x, 4800) * db(LEVEL[c["type"]]) * c.get("gain", 1.0) / (np.abs(x).max() + 1e-9) * 0.9
+    tgt_db = LEVEL.get(ctype, -12)
+    x = x * db(tgt_db) * c.get("gain", 1.0) / (np.abs(x).max() + 1e-9) * 0.9
     i = int(c["t"] * SR)
     n = min(len(x), N - i)
     if n > 0 and i >= 0:
@@ -300,4 +330,4 @@ for c in cj["cues"]:
 mix = np.tanh(mix * 1.15) / 1.15
 mix *= db(-1) / (np.abs(mix).max() + 1e-9)
 wavfile.write(P / "data/mix.wav", SR, (mix * 32767).astype(np.int16))
-print(f"data/mix.wav: {DUR:.2f} s · manhwa-ep1-hindi ({len(cj['cues'])} cues)")
+print(f"data/mix.wav: {DUR:.2f} s · hybrid ({len(cj['cues'])} cues, {ear_count} earshot stems)")

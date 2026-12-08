@@ -21,19 +21,19 @@ When a user drops this repo into a workspace or tells you to follow `manhuwa-exp
 |---|---|---|
 | Visual Engine | `src/core/lib.js` | `W=1080, H=1920, FPS=30`, anti-blur `drawPlate()` with per-image `img._amb` backdrop cache, `drawSpeedLines()`, `pill()`, `glow()` |
 | Subtitle Engine | `src/core/captions.js` | `buildCaptions(script)` auto-detects Devanagari `\u0900-\u097F` vs English `words.json` and spreads English caption chunks across spoken Hindi timestamps |
-| Shot Host | `src/main.js` | Dynamic image preloader (`ASSETS`), loads `script.json` for captions, `drawTransitionOverlay(trans, lt)`, exposes `window.OP` (`ready`, `duration()`, `draw(t)`, `frame(t,q)`, `shots()`, `captions()`, `cues()`, `meta()`) |
+| Shot Host | `src/main.js` | Dynamic image preloader (`ASSETS`), loads `script.json`, exposes `window.OP` (`ready`, `warm()`, `renderAll()`, `duration()`, `draw(t)`, `frame(t,q)`, `shots()`, `captions()`, `cues()`, `meta()`) |
 | Strip Scraper | `tools/scrape_strips.py` | Downloads unlocked webcomic episodes and builds `5x2` numbered contact sheets |
-| Local CBZ Extractor | `tools/extract_cbz.py` | Unpacks offline Mihon/local `.cbz` chapters (`160px` overlap on long strips) into `raw/` + `sheets/` |
+| Local CBZ Extractor | `tools/extract_cbz.py` | Unpacks offline `.cbz` chapters (`160px` overlap) into `raw/`, `sheets/sheet_*.jpg`, and `100px`/`200px` native pixel-ruler sheets (`sheets/ruler_*.jpg`) |
 | Strip Bound Scanner | `tools/scan_bounds.py` | Scans `raw/p*.jpg` at `40px` width via FFmpeg to reveal exact non-white artwork Y-bands & strip heights before authoring `crops.json` |
 | Voice Synth | `tools/tts.py` | Synthesizes `script.json` (`voice`, `rate`, `pitch`, `lead`, `gap`, `outro`), caches lines in `data/tts_cache/`, preserves Devanagari `\u0900-\u097F` & `।`, writes `data/{narration.wav, lines.json, words.json, words.txt}` |
-| Studio Mixer | `tools/mix.py` | Normalizes voice (`-18 dB`), ducks music (`-23 dB`) & evolving ambience (`-25 dB`), overlays 17 procedural SFX cues -> `data/mix.wav` |
-| Render Server | `tools/server_render.mjs` | Zero-dep HTTP bridge (`serve`), FFmpeg sheet grid (`sheet`), FFmpeg `libx264 -crf 18 -pix_fmt yuv420p` + `aac 192k` (`encode`) |
+| Studio Mixer | `tools/mix.py` | Normalizes voice (`-18 dB`), ducks music (`-23 dB`) & evolving ambience (`-25 dB`), overlays procedural cues + shared/local `earshot` `.wav` stems (`../sfx_bank/`, `data/earshot_sfx/`) -> `data/mix.wav` |
+| Render Server | `tools/server_render.mjs` | Zero-dep async HTTP bridge (`serve` + `/api/progress` + `review/frames_done.flag`), FFmpeg sheet grid (`sheet`), FFmpeg `libx264 -crf 18 -pix_fmt yuv420p` + `aac 192k` (`encode`) |
 
 ---
 
 ## 3. Termux / Android & Quota-Safe Execution Rules
 - **Browser Capturing via `browser_mcp`:** Always run `termux-wake-lock` before starting, use ports outside `8767` (e.g. `PORT=18775`), open `?capture=1`, call `browser_lock`, and run **top-level `await`** in `browser_eval_js` (NEVER wrap in `(async()=>{})()` IIFE which returns `{}`).
-- **Pipelined High-Speed Capture:** Because `drawPlate()` caches `img._amb` per image, use a 4-way in-flight `fetch` sliding window (`if (q.length >= 4) await q.shift()`) to render **240–250 frames (~22–24s)** per `browser_eval_js` batch without hitting the 32s eval timeout.
+- **Autonomous Single-Call Capture (`OP.renderAll()`):** After QA sheet approval, trigger `OP.renderAll({ q: 0.92, concurrency: 4 })` once in `browser_eval_js` and watch `review/frames_done.flag` via Node `fs.watch`. It pre-warms `img._amb` caches (`OP.warm()`) and streams frames at ~12 fps via fast `toDataURL` (avoid `canvas.toBlob()` in Android WebView, which is ~12x slower!), saving ~40 AI turns of quota. Keep `OP.frame` for QA sheets or manual chunking if needed.
 - **FFmpeg Crop Precision & Square End Cards:** Run `python3 tools/scan_bounds.py ./raw` first, use `crop=iw:ih:0:0` or `crop=940:ih-Y:0:Y` for full/tail crops (avoids 1px rounding crashes), stack split titles cleanly via `vstack`, and keep `"To be continued..."` end cards near-square (`aspect > 0.78`, e.g., `940x960`) so publisher logos frame cleanly above `CAP.y`.
 - **Sequential Multi-Chapter Execution & Offload Rule:** Finish chapters strictly one by one. Keep working files/renders inside the workspace during active editing and QA, then after final **PASS** verdict automatically **move** the finished `.mp4` to `/sdcard/Download/<project-name>/` (and clean `renders/`, `data/*.wav`, `data/tts_cache`) while updating `SERIES_CONTEXT.md` + `BUILD_MANIFEST.md`.
 - **Anti-Compaction Continuity:** Before `/compact` or pausing mid-series, write/update `SERIES_CONTEXT.md` + `BUILD_MANIFEST.md` in the project directory AND emit an `antigem-memory` block referencing both files so zero context is lost across sessions.

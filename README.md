@@ -105,7 +105,7 @@ In WebView / headless Chrome:
 1. Open `http://127.0.0.1:18775/index.html?capture=1` and wait for `window.OP.ready === true`.
 2. Push `{ duration: OP.duration(), meta: OP.meta(), cues: OP.cues() }` (`POST /api/cues`), then run `python3 tools/mix.py .` to synthesize `data/mix.wav`.
 3. Capture sample sheet frames (`POST /api/sheetframe/:i`) -> `node tools/server_render.mjs sheet 11` -> visually inspect `review/all.jpg` and key full-size frames per [`docs/VISUAL_QA_CHECKLIST.md`](docs/VISUAL_QA_CHECKLIST.md).
-4. Push all `Math.ceil(OP.duration() * 30)` frames in **240–250 frame pipelined batches** (`POST /api/frame/:i` with 4-in-flight `fetch` calls; `img._amb` backdrop cache keeps each batch around ~22–24s).
+4. Start autonomous capture inside WebView once via `OP.renderAll({ q: 0.92, concurrency: 4 })` and wait on `review/frames_done.flag` (`OP.warm()` + 4-way `toDataURL` pipeline streams ~12 fps in a single shot without 32s eval timeouts). Reuse core `earshot` stems in `<series_root>/sfx_bank/` via `tools/mix.py`.
 5. Encode final `1080x1920` MP4:
    ```bash
    node tools/server_render.mjs encode MySeries_Ep1_V1.0.0_YYYYMMDD_HHMM.mp4

@@ -1,4 +1,4 @@
-import { W, H, setCtx, ctx, clamp } from './core/lib.js';
+import { W, H, setCtx, ctx, clamp, drawPlate } from './core/lib.js';
 import { T, loadTiming } from './core/timing.js';
 import { buildCaptions, drawCaption, captionList } from './core/captions.js';
 import { buildShots } from './shots.js';
@@ -101,6 +101,66 @@ function draw(t) {
     OP.frame = (t, q = 0.92) => {
       draw(t);
       return cv.toDataURL('image/jpeg', q);
+    };
+    OP.warm = () => {
+      let warmed = 0;
+      for (const im of Object.values(imgs)) {
+        if (!im._amb && im.width / im.height > 0.78) {
+          drawPlate(im, 0, {});
+          warmed++;
+        }
+      }
+      draw(0);
+      return warmed;
+    };
+    OP.renderAll = ({ start = 0, q = 0.92, concurrency = 4 } = {}) => {
+      if (OP._rendering) return { started: false, alreadyRunning: true, progress: OP._progress };
+      const total = Math.ceil(T.dur * 30);
+      const t0 = performance.now();
+      OP._progress = { done: false, current: start, total, error: null };
+      OP._rendering = (async () => {
+        try {
+          OP.warm();
+          const inflight = [];
+          for (let i = start; i < total; i++) {
+            draw(i / 30);
+            const dataUrl = cv.toDataURL('image/jpeg', q);
+            if (inflight.length >= concurrency) await inflight.shift();
+            inflight.push(fetch('/api/frame/' + i, {
+              method: 'POST',
+              body: dataUrl,
+            }).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status} on frame ${i}`); }));
+            OP._progress.current = i + 1;
+            if ((i + 1) % 8 === 0) await new Promise((r) => setTimeout(r, 0));
+            if ((i + 1) % 200 === 0 && i + 1 < total) {
+              fetch('/api/progress', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ done: false, current: i + 1, total, elapsed_s: +((performance.now() - t0) / 1000).toFixed(1) }),
+              }).catch(() => {});
+            }
+          }
+          await Promise.all(inflight);
+          const elapsed_s = +((performance.now() - t0) / 1000).toFixed(1);
+          OP._progress = { done: true, current: total, total, elapsed_s, error: null };
+          await fetch('/api/progress', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(OP._progress),
+          });
+        } catch (err) {
+          const msg = String(err && err.stack ? err.stack : err);
+          OP._progress.error = msg;
+          await fetch('/api/progress', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ done: false, current: OP._progress.current, total, error: msg }),
+          }).catch(() => {});
+        } finally {
+          OP._rendering = null;
+        }
+      })();
+      return { started: true, start, total };
     };
     draw(0);
     OP.ready = true;

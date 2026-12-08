@@ -20,14 +20,38 @@ if (cmd === 'serve') {
   fs.mkdirSync(path.join(ROOT, 'data'), { recursive: true });
   fs.mkdirSync(path.join(ROOT, 'review'), { recursive: true });
   fs.mkdirSync(path.join(ROOT, 'renders'), { recursive: true });
+  const doneFlag = path.join(ROOT, 'review', 'frames_done.flag');
+  const statusFile = path.join(ROOT, 'data', 'render_status.json');
+  fs.rmSync(doneFlag, { force: true });
 
   const srv = http.createServer((req, res) => {
     const urlPath = decodeURIComponent(req.url.split('?')[0]);
+    if (req.method === 'GET' && urlPath === '/api/progress') {
+      const txt = fs.existsSync(statusFile) ? fs.readFileSync(statusFile, 'utf8') : '{"done":false,"current":0}';
+      res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+      res.end(txt);
+      return;
+    }
+    if (req.method === 'POST' && urlPath === '/api/progress') {
+      const chunks = [];
+      req.on('data', (c) => chunks.push(c));
+      req.on('end', async () => {
+        const raw = Buffer.concat(chunks).toString('utf8');
+        await fs.promises.writeFile(statusFile, raw);
+        try {
+          const st = JSON.parse(raw);
+          if (st.done) await fs.promises.writeFile(doneFlag, String(Date.now()));
+        } catch {}
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end('{"ok":true}');
+      });
+      return;
+    }
     if (req.method === 'POST' && urlPath === '/api/cues') {
       let body = '';
       req.on('data', (c) => (body += c));
-      req.on('end', () => {
-        fs.writeFileSync(path.join(ROOT, 'data/cues.json'), body);
+      req.on('end', async () => {
+        await fs.promises.writeFile(path.join(ROOT, 'data/cues.json'), body);
         res.writeHead(200, { 'Content-Type': 'application/json' });
         res.end('{"ok":true}');
       });
@@ -40,11 +64,13 @@ if (cmd === 'serve') {
       fs.mkdirSync(dir, { recursive: true });
       const chunks = [];
       req.on('data', (c) => chunks.push(c));
-      req.on('end', () => {
-        const str = Buffer.concat(chunks).toString('utf8');
-        const b64 = str.slice(str.indexOf(',') + 1);
+      req.on('end', async () => {
+        const raw = Buffer.concat(chunks);
+        const isBinaryJpg = (req.headers['content-type'] || '').includes('image/jpeg')
+          || (raw.length >= 2 && raw[0] === 0xff && raw[1] === 0xd8);
+        const buf = isBinaryJpg ? raw : Buffer.from(raw.toString('utf8').slice(raw.toString('utf8').indexOf(',') + 1), 'base64');
         const file = isSheet ? `s${String(idx).padStart(4, '0')}.jpg` : `f${String(idx).padStart(5, '0')}.jpg`;
-        fs.writeFileSync(path.join(dir, file), Buffer.from(b64, 'base64'));
+        await fs.promises.writeFile(path.join(dir, file), buf);
         res.writeHead(200, { 'Content-Type': 'application/json' });
         res.end('{"ok":true}');
       });

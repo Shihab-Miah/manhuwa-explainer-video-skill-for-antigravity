@@ -1,7 +1,7 @@
 """Unpack Mihon/local .cbz chapters into clean 150px-overlapped sub-strips and 5x2 labeled contact sheets."""
 import argparse, io, math, subprocess, zipfile
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
 
 
 def natural_key(name: str):
@@ -17,6 +17,7 @@ def main():
     ap.add_argument("--font", default="./fonts/Inter-Black.otf", help="Font path for sheet labels")
     ap.add_argument("--slice-h", type=int, default=1700, help="Target strip height before slicing tall strips")
     ap.add_argument("--overlap", type=int, default=160, help="Vertical overlap pixels so panels are never split")
+    ap.add_argument("--no-rulers", action="store_true", help="Skip generating native Y-ruler contact sheets")
     args = ap.parse_args()
 
     cbz_path = Path(args.cbz)
@@ -100,6 +101,37 @@ def main():
         out = sh_dir / f"sheet_{s:02d}.jpg"
         subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".join(filters + [stack]), "-map", "[out]", "-frames:v", "1", "-q:v", "3", str(out)], check=True)
         print(f"Built {out.name}")
+
+    if not args.no_rulers:
+        try:
+            rfont = ImageFont.truetype(str(font_path), 22) if font_path.is_file() else ImageFont.load_default()
+        except Exception:
+            rfont = ImageFont.load_default()
+        cw, ch = 360, 850
+        for s in range(math.ceil(len(strips) / per_sheet)):
+            batch = strips[s * per_sheet : (s + 1) * per_sheet]
+            canvas = Image.new("RGB", (5 * cw, 2 * ch), (0, 0, 0))
+            for k, p in enumerate(batch):
+                with Image.open(p) as src_p:
+                    im = src_p.convert("RGB")
+                    w, h = im.size
+                    d = ImageDraw.Draw(im)
+                    for y in range(0, h, 100):
+                        col = (255, 220, 0) if y % 200 == 0 else (0, 220, 255)
+                        d.line([(0, y), (w, y)], fill=col, width=2 if y % 200 == 0 else 1)
+                        if y % 200 == 0:
+                            d.rectangle([4, y + 2, 92, y + 28], fill=(0, 0, 0))
+                            d.text((8, y + 2), str(y), fill=(255, 220, 0), font=rfont)
+                    d.rectangle([w - 130, 4, w - 4, 34], fill=(0, 0, 0))
+                    d.text((w - 124, 6), f"{p.stem} {h}", fill=(255, 255, 255), font=rfont)
+                    scale_h = round(cw * h / w)
+                    tile = im.resize((cw, scale_h)) if scale_h <= ch else im.resize((round(w * ch / h), ch))
+                    ox = (k % 5) * cw + (cw - tile.width) // 2
+                    oy = (k // 5) * ch
+                    canvas.paste(tile, (ox, oy))
+            rout = sh_dir / f"ruler_{s:02d}.jpg"
+            canvas.save(rout, quality=88)
+            print(f"Built {rout.name}")
 
 
 if __name__ == "__main__":
