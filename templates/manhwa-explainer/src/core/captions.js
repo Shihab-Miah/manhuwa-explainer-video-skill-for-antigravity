@@ -51,7 +51,14 @@ export function buildCaptions(script) {
         sTime = ws[idx].s;
       }
       acc += counts[j];
-      caps.push({ line: i, s: sTime - 0.05, words: c.split(/\s+/).map((w) => ({ txt: w.replace('*', ''), hi: w.startsWith('*') })) });
+      caps.push({
+        line: i,
+        s: sTime - 0.05,
+        words: c.split(/\s+/).map((w) => {
+          const m = w.match(/^([*~^])(.*)$/);
+          return { txt: m ? m[2] : w, col: m ? (m[1] === '~' ? C.cyan : m[1] === '^' ? C.redBright : C.gold) : C.white };
+        }),
+      });
     });
   });
   caps.forEach((c, k) => {
@@ -88,7 +95,7 @@ export function drawCaption(t) {
     for (const w of ln) {
       ctx.lineWidth = 28; ctx.strokeStyle = C.ink;
       ctx.strokeText(w.txt, x, y + 10); ctx.strokeText(w.txt, x, y);
-      ctx.fillStyle = w.hi ? C.gold : C.white; ctx.fillText(w.txt, x, y);
+      ctx.fillStyle = w.col || C.white; ctx.fillText(w.txt, x, y);
       x += w.w + sp;
     }
   });
