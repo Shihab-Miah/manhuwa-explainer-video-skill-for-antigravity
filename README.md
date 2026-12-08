@@ -41,6 +41,7 @@ A complete, code-driven pipeline and skill pack for **AntiGem / Antigravity / Cl
     │       └── captions.js                # English exact match + Hindi->English clause sync
     └── tools/
         ├── scrape_strips.py               # Strip downloader + 5x2 labeled contact sheets
+        ├── extract_cbz.py                 # Offline Mihon/local .cbz -> overlapped strips + sheets
         ├── scan_bounds.py                 # Fast Y-bound & white-gutter scanner prior to cropping
         ├── crop_plates.py                 # Lanczos + edge-preserving unsharp cropper
         ├── tts.py                         # Unicode/Hindi `edge-tts` + SHA-1 cache + WordBoundary
@@ -60,6 +61,7 @@ A complete, code-driven pipeline and skill pack for **AntiGem / Antigravity / Cl
   ```bash
   pip install edge-tts numpy scipy
   ```
+- *(Optional — Recorded-Bank Foley & Ambience via [`earshot`](https://github.com/Leonxlnx/earshot), offline CPU only)*: On Termux install `pkg install -y python-soxr && pip install soundfile` first, then `pip install --no-deps "earshot @ git+https://github.com/Leonxlnx/earshot"` (`earshot make "..." -o sfx.wav`). See [`skills/faceless-shorts/references/termux-android.md`](skills/faceless-shorts/references/termux-android.md).
 - *(Termux Android only)*: Enable **Browser Automation MCP** in AntiGem (**App Settings -> MCP -> Presets -> Browser Automation MCP**) and activate `termux-wake-lock` before long renders.
 - Copy `skills/faceless-shorts/` into your `~/.gemini/config/skills/faceless-shorts/` folder so your agent auto-detects the skill!
 
@@ -70,8 +72,12 @@ cd my-series/ep1
 ```
 
 ### 3. Inspect All Chapter Panels (Do Not Skip!)
-Use `tools/scrape_strips.py` (or place your own legal/unlocked comic strips as `p000.jpg .. pNNN.jpg`):
+Use **either** local offline Mihon `.cbz` chapters (`tools/extract_cbz.py`, recommended—works on `720p+` offline webp/jpg with 160px overlap so long strips never clip mid-panel) **or** `tools/scrape_strips.py`:
 ```bash
+# Option A: Local Mihon/device .cbz archive (fast, offline, zero network limits)
+python3 tools/extract_cbz.py --cbz "/sdcard/.../Chapter 6.cbz" --out-raw ./raw --out-sheets ./sheets
+
+# Option B: Public web URL strips
 python3 tools/scrape_strips.py --url "<PUBLIC_FREE_EPISODE_URL>" --out-raw ./raw --out-sheets ./sheets
 ```
 Read all `sheets/sheet_*.jpg` in full sequence so **no plot turn, visual gag, or cliffhanger is missed**.

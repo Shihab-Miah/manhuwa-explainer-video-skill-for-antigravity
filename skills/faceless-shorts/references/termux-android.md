@@ -5,11 +5,14 @@ When running `faceless-shorts` on Termux (`aarch64` Android, Python 3.14), `scri
 1. **Dependencies**
    - `pkg install -y ffmpeg python-numpy python-scipy`
    - `pip install edge-tts`
-2. **Voiceover + Exact Word Timestamps (`edge-tts`)**
+   - *(Optional realistic SFX generation with [`earshot`](https://github.com/Leonxlnx/earshot), offline bank — no GPU/models)*: `pkg install -y python-soxr && pip install soundfile && pip install --no-deps "earshot @ git+https://github.com/Leonxlnx/earshot"` (uses pure Python/scipy when `numba` is absent; verify via `earshot doctor`, test with `earshot make "step on stone" -o test.wav`).
+2. **Offline Mihon `.cbz` Chapter Extraction**
+   - Prefer local Mihon `.cbz` chapters when available (`python3 tools/extract_cbz.py --cbz "/storage/.../Chapter N.cbz" --out-raw ./raw --out-sheets ./sheets`). It automatically skips `1x1` tracking pixels and non-image HTML/SVG entries while preserving `160px` vertical overlap on tall strips.
+3. **Voiceover + Exact Word Timestamps (`edge-tts`)**
    - Use `edge_tts.Communicate(sentence, voice, rate=..., pitch=..., boundary="WordBoundary")` with SHA-1 per-line caching (`data/tts_cache/`), a `0.55s` throttling pause, and 6x retry/backoff (falling back to `+0Hz` pitch on final retries) to handle transient WebSocket `1006` drops.
    - Verified English voice: `en-US-ChristopherNeural`. Verified Hinglish voice: `hi-IN-MadhurNeural` (`rate="+7%"`, `pitch="+2Hz"`). Avoid `en-US-AndrewMultilingualNeural` (often closes with `ConnectionClosedBeforeAudio` 1006).
    - Convert MP3 to 24 kHz mono PCM via `ffmpeg`, trim silence, and map `WordBoundary` offsets directly into `data/lines.json` and `data/words.json` (no Whisper required).
-3. **Frame Capture via `browser_mcp` WebView**
+4. **Frame Capture via `browser_mcp` WebView**
    - Serve the project on `127.0.0.1` (outside `8767`, e.g. `18775`) via a local Node HTTP server accepting `POST /api/frame/:idx` and `POST /api/sheetframe/:idx`.
    - Lock the tab (`browser_lock`), open `?capture=1` (`browser_open_url`), and stream frames via `browser_eval_js` using top-level `await` (never an IIFE) with 4-way pipelined HTTP `POST` (`if (q.length >= 4) await q.shift(); q.push(fetch('/api/frame/' + i, { method: 'POST', body: OP.frame(i / FPS, 0.92) }))`).
    - Because `drawPlate()` caches `img._amb` offscreen blur once per plate, each `browser_eval_js` batch reliably renders **~240–250 frames (~22–24s)** within the 32s evaluation timeout (drop to `220` if many animated speed-line shots dominate).

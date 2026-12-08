@@ -10,7 +10,7 @@ When a user drops this repo into a workspace or tells you to follow `manhuwa-exp
 3. **Read ALL Comic Panels Before Scripting:** Always stitch chapter strips into numbered `5x2` sheets (`tools/scrape_strips.py`) and read every single sheet visually via `read_file` before writing `script.json`. Watching the explainer must be equivalent to having read the full chapter.
 4. **No Arbitrary 1-Minute Cap:** Adapt full chapter depth naturally (`100s–180s+` if the chapter is dense); skip only unimportant filler chatter.
 5. **No Unrequested "Follow" CTAs:** Never add `"Follow for Part X"` buttons or speech lines unless the user explicitly asks for a CTA on that chapter.
-6. **Never Repeat `whoosh` Transitions:** Pair distinct visual transitions (`trans`: `'shutter' | 'crimson' | 'cyan' | 'dark' | 'white'`) with context-matched SFX (`shutter`, `riser`, `blade`, `zap`, `bloodSlash`, `celloLow`, `stoneGrind`, `nagaBell`, `footsteps`, `swishDeep`, `slam`, `gun`, `roar`, `crunch`, `crack`, `thud`, `heartbeat`).
+6. **Never Repeat `whoosh` Transitions:** Pair distinct visual transitions (`trans`: `'shutter' | 'crimson' | 'cyan' | 'dark' | 'white'`) with context-matched SFX (`shutter`, `riser`, `blade`, `zap`, `bloodSlash`, `celloLow`, `stoneGrind`, `nagaBell`, `footsteps`, `swishDeep`, `slam`, `gun`, `roar`, `crunch`, `crack`, `thud`, `heartbeat`)—or layer extra offline foley generated via `earshot make` when installed (`~/.gemini/config/skills/earshot/`).
 7. **Natural Modern Hinglish (Never Sanskritized Hindi):** When targeting Hindi audio (`hi-IN-MadhurNeural` + English captions), read `docs/HINDI_TTS_GUIDE.md` first! Mix everyday casual Hindi verbs/grammar in Devanagari with modern English nouns/verbs in Latin script.
 
 ---
@@ -22,6 +22,8 @@ When a user drops this repo into a workspace or tells you to follow `manhuwa-exp
 | Visual Engine | `src/core/lib.js` | `W=1080, H=1920, FPS=30`, anti-blur `drawPlate()` with per-image `img._amb` backdrop cache, `drawSpeedLines()`, `pill()`, `glow()` |
 | Subtitle Engine | `src/core/captions.js` | `buildCaptions(script)` auto-detects Devanagari `\u0900-\u097F` vs English `words.json` and spreads English caption chunks across spoken Hindi timestamps |
 | Shot Host | `src/main.js` | Dynamic image preloader (`ASSETS`), loads `script.json` for captions, `drawTransitionOverlay(trans, lt)`, exposes `window.OP` (`ready`, `duration()`, `draw(t)`, `frame(t,q)`, `shots()`, `captions()`, `cues()`, `meta()`) |
+| Strip Scraper | `tools/scrape_strips.py` | Downloads unlocked webcomic episodes and builds `5x2` numbered contact sheets |
+| Local CBZ Extractor | `tools/extract_cbz.py` | Unpacks offline Mihon/local `.cbz` chapters (`160px` overlap on long strips) into `raw/` + `sheets/` |
 | Strip Bound Scanner | `tools/scan_bounds.py` | Scans `raw/p*.jpg` at `40px` width via FFmpeg to reveal exact non-white artwork Y-bands & strip heights before authoring `crops.json` |
 | Voice Synth | `tools/tts.py` | Synthesizes `script.json` (`voice`, `rate`, `pitch`, `lead`, `gap`, `outro`), caches lines in `data/tts_cache/`, preserves Devanagari `\u0900-\u097F` & `।`, writes `data/{narration.wav, lines.json, words.json, words.txt}` |
 | Studio Mixer | `tools/mix.py` | Normalizes voice (`-18 dB`), ducks music (`-23 dB`) & evolving ambience (`-25 dB`), overlays 17 procedural SFX cues -> `data/mix.wav` |
