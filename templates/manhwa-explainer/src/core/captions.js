@@ -24,15 +24,25 @@ export function buildCaptions(script) {
     const counts = chunks.map((c) => c.split(/\s+/).length), N = counts.reduce((a, b) => a + b, 0);
     const nm = (w) => String(w).toLowerCase().replace(/[^a-z0-9']+/g, '');
     const isDevanagari = ws.some((w) => /[\u0900-\u097F]/.test(w.w));
-    const lineStart = ws[0].s;
-    const lineEnd = Math.max(ws[ws.length - 1].e, T.lines[i]?.end || ws[ws.length - 1].e);
+    const clauseStarts = [0];
+    if (isDevanagari) {
+      for (let k = 0; k < ws.length - 1; k++) {
+        if (/[,!?;।]$/.test(String(ws[k].w).trim())) clauseStarts.push(k + 1);
+      }
+    }
 
     let acc = 0, from = 0;
     chunks.forEach((c, j) => {
       let sTime;
       if (isDevanagari) {
-        // Multilingual Bilingual Sync: anchor chunk cleanly across the spoken Hindi line interval!
-        sTime = j === 0 ? lineStart : lerp(lineStart, lineEnd - 0.35, acc / Math.max(1, N));
+        if (Array.isArray(ln.capAt) && typeof ln.capAt[j] === 'number') {
+          sTime = ln.capAt[j];
+        } else if (clauseStarts.length === chunks.length) {
+          sTime = ws[clauseStarts[j]].s;
+        } else {
+          const wIdx = j === 0 ? 0 : Math.min(ws.length - 1, Math.round(acc * ws.length / Math.max(1, N)));
+          sTime = ws[wIdx].s;
+        }
       } else {
         const first = nm(c.split(/\s+/)[0]);
         let idx = j === 0 ? 0 : ws.findIndex((w, k) => k > from && first && (nm(w.w) === first || (first.length > 2 && nm(w.w).startsWith(first))));

@@ -54,7 +54,7 @@ Keep everyday Hindi grammar, pronouns, connectives, and casual verbs in **Devana
 ### Rule 3: Punctuation & Prosody Tuning
 - Add subtle energy in `script.json`: `"voice": "hi-IN-MadhurNeural"`, `"rate": "+7%"`, `"pitch": "+2Hz"`.
 - **Avoid `"..."` (ellipses)** inside `edge-tts`—it forces awkward 1-second newsreader gaps. Use crisp **commas `,`** and natural exclamation/question marks (`!`, `?`, `।`) for tight breath pauses.
-- Keep sentences short (`8–15` words per cut) and sync English captions via clause proportion inside `src/core/captions.js`.
+- Keep sentences short (`8–15` words per cut) and match the number of spoken clauses in `text` (split by `,`, `!`, `?`, `।`) **1-to-1** with `|` chunks in `caps` in the exact same spoken order; `src/core/captions.js` anchors each `|` chunk directly to the corresponding spoken word timestamp in `words.json` (with optional `"capAt": [sec, ...]` overrides).
 
 ### Rule 4: Edge-TTS `1006` / Cache Reliability
 - `tools/tts.py` caches each line by SHA-1 (`voice + rate + pitch + text`) inside `data/tts_cache/`, inserts a `0.55s` delay between uncached API calls, and retries up to 6 times with exponential backoff (falling back to `+0Hz` pitch on final attempts) to eliminate intermittent Microsoft WebSocket `ConnectionClosedBeforeAudio (1006)` drops.
