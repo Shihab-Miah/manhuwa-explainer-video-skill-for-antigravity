@@ -105,7 +105,7 @@ function draw(t) {
     OP.warm = () => {
       let warmed = 0;
       for (const im of Object.values(imgs)) {
-        if (!im._amb && im.width / im.height > 0.78) {
+        if (!im._amb && im.width / im.height > 0.62) {
           drawPlate(im, 0, {});
           warmed++;
         }
