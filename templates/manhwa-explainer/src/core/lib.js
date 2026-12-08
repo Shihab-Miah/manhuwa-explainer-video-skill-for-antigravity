@@ -55,7 +55,7 @@ export function drawPlate(img, t = 0, {
 } = {}) {
   const ir = img.width / img.height, vr = W / H;
 
-  if (!forceFull && ir > 0.78) {
+  if (!forceFull && ir > 0.62) {
     // 1. Atmospheric blurred dark backdrop (cached once per plate for 5x faster frame capture!)
     if (!img._amb) {
       let bw = W, bh = H;
