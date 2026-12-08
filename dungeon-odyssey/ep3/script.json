@@ -1,0 +1,120 @@
+{
+  "title": "Dungeon Odyssey — Episode 3 Conversational Hinglish (English Subtitles)",
+  "version": "2.1.0",
+  "voice": "hi-IN-MadhurNeural",
+  "rate": "+7%",
+  "pitch": "+2Hz",
+  "lead": 0.28,
+  "outro": 1.6,
+  "gap": 0.16,
+  "music": "dark",
+  "sources": [
+    "Dungeon Odyssey Manhwa Episode 3 (Tapas Official / Son Minwoo & Glump)"
+  ],
+  "lines": [
+    {
+      "text": "भाई, जैसे ही जिन-वू ने देखा कि वो छोटा राक्षस ह्युन-जी के पैसे चुरा रहा है,",
+      "caps": "CAUGHT IT *RED-HANDED | *HYUNJI'S CASH!"
+    },
+    {
+      "text": "उसने बहन से बोला कि गेम खेलने के लिए थोड़ा अकेले रहना है, और झट से दरवाज़ा बंद कर दिया।",
+      "caps": "EXCUSED *HIMSELF | LOCKED THE *DOOR"
+    },
+    {
+      "text": "ह्युन-जी से सॉरी बोलकर वो सीधा उस टूटे पोर्टल में कूदा और अपने कोट की तरफ भागा।",
+      "caps": "LEAPT BACK *IN | DASHED FOR *COAT"
+    },
+    {
+      "text": "फोन और बटुआ वहीं पड़े थे, पर बहन की शादी का सारा कैश गायब था!",
+      "caps": "WALLET *STILL THERE | *CASH GONE!"
+    },
+    {
+      "text": "तभी हवा में एक green message खुला, चोर को पकड़ने के लिए Labyrinth से sync पूरा करो!",
+      "caps": "TO CATCH THE *IMP | COMPLETE *SYNC!"
+    },
+    {
+      "text": "जिन-वू भड़क गया, हीरे छोड़कर ये राक्षस कागज़ के नोट लेकर क्यों भागा?!",
+      "caps": "STEALING *PAPER | OVER *JEWELS?!"
+    },
+    {
+      "text": "गुस्से में जैसे ही वो थककर नागा थ्रोन पर बैठा, दोनों हाथों के नीचे गोल crystals दब गए।",
+      "caps": "SLUMPED ON *THRONE | TOUCHED THE *ORBS"
+    },
+    {
+      "text": "सामने नया map खुल गया, और बस पैसे वापस लाने के लिए उसने मजबूरी में Yes दबा दिया!",
+      "caps": "JUST FOR HIS *MONEY | PRESSED *YES"
+    },
+    {
+      "text": "तभी स्क्रीन पर Episode Three चमका, और सिस्टम ने उसे नागा का नया King मान लिया।",
+      "caps": "STATUS *CONFIRMED | *EPISODE THREE"
+    },
+    {
+      "text": "अगले ही पल तेज़ सफ़ेद रोशनी फटी, और पूरा टूटा-फूटा डंजन हिलने लगा!",
+      "caps": "BLINDING *BLAST | RUINS *SHATTERED!"
+    },
+    {
+      "text": "पत्थर अपने आप जुड़ते गए, और पूरा हॉल एक शानदार शाही नागा थ्रोन रूम में बदल गया।",
+      "caps": "HALL *REBUILT | *SYNC COMPLETE!"
+    },
+    {
+      "text": "अब उसका रैंक वन Labyrinth तैयार था, और सामने पत्थर का बड़ा Gate भी खुल गया!",
+      "caps": "FOUR BY *FOUR HALL | GATE *ACTIVATED!"
+    },
+    {
+      "text": "तभी दरवाज़े के पास चुपके से झांकता वही चोर राक्षस वापस अंदर घुसा!",
+      "caps": "TINY *THIEF | CREPT *BACK IN!"
+    },
+    {
+      "text": "कोई आम इंसान उसे कभी देख भी नहीं पाता, पर डंजन बेबी की नज़र से वो बच नहीं सका!",
+      "caps": "DUNGEON *SENSES | CAUGHT HIM *FROZEN!"
+    },
+    {
+      "text": "पलक झपकते ही जिन-वू ने उसकी गर्दन दबोच ली, मेरे पैसे वापस दे, वरना यहीं मार दूंगा!",
+      "caps": "GRABBED ITS *NECK | PAY OR *DIE!"
+    },
+    {
+      "text": "पर उस राक्षस ने कहा कि पैसे अब उसके पास नहीं हैं, वो सब कहीं फेंक या बेच चुका है!",
+      "caps": "CASH *ALREADY GONE | CORNERS IT *HARD"
+    },
+    {
+      "text": "डरे हुए राक्षस ने अपनी जेब टटोली और जान बचाने एक चमकता लाल पत्थर निकाला।",
+      "caps": "FRANTICALLY *FUMBLING | PULLED OUT A *STONE"
+    },
+    {
+      "text": "वो देखते ही जिन-वू के होश उड़ गए, क्योंकि ये कोई आम पत्थर नहीं, एक असली Down Gem था!",
+      "caps": "WAIT A *SECOND | A *DOWN GEM?!"
+    },
+    {
+      "text": "ये कीमती gems सिर्फ डंजन के नीचे खतरनाक monsters को मारकर ही मिलते हैं,",
+      "caps": "RARE *UNDERGROUND | WORTH MILLIONS OF *WON!"
+    },
+    {
+      "text": "और अंगूठे जितना बड़ा ये एक gem बाज़ार में करोड़ों रुपये से कम का नहीं होगा!",
+      "caps": "THUMB *SIZED | INSANE *FORTUNE!"
+    },
+    {
+      "text": "लेकिन कहानी यहीं खत्म नहीं हुई, उस राक्षस के हाथ में एक और नीला Down Gem भी था!",
+      "caps": "NOT JUST *ONE | TWO *DOWN GEMS?!"
+    },
+    {
+      "text": "जिन-वू ने एक पंच में राक्षस को हवा में उड़ाया और दोनों gems झट से लपक लिए!",
+      "caps": "KNOCKED IT *OUT | *SNATCHED BOTH!"
+    },
+    {
+      "text": "डर के मारे वो छोटा राक्षस जान बचाकर सीधे पत्थर वाले Gate से बाहर भाग निकला।",
+      "caps": "IMP *BOLTED | ESCAPED THROUGH *GATE"
+    },
+    {
+      "text": "चलो पैसे तो गए, पर बदले में दो कीमती Down Gems मिल गए, सोचकर वो खुश था,",
+      "caps": "TWO RARE *GEMS | WORTH WAY *MORE!"
+    },
+    {
+      "text": "तभी उसके हाथ से वो नीला gem चमकते हुए फर्श पर गिरा, और तेज़ धमाके से फट गया!",
+      "caps": "GEM *DROPPED | BLINDING *FLASH!"
+    },
+    {
+      "text": "अचानक कमरे में ये क्या अजीब चमक निकली? अब आगे क्या मुसीबत आने वाली है!",
+      "caps": "WHAT JUST *HAPPENED?! | *TO BE CONTINUED"
+    }
+  ]
+}

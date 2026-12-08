@@ -1,0 +1,148 @@
+{
+  "title": "Dungeon Odyssey — Episode 1 Conversational Hinglish (English Subtitles)",
+  "version": "2.1.0",
+  "voice": "hi-IN-MadhurNeural",
+  "rate": "+7%",
+  "pitch": "+2Hz",
+  "lead": 0.28,
+  "outro": 1.6,
+  "gap": 0.16,
+  "music": "dark",
+  "sources": [
+    "Dungeon Odyssey Manhwa Episode 1 (Tapas Official / Son Minwoo & Glump)"
+  ],
+  "lines": [
+    {
+      "text": "भाई, कई सालों तक humans ने underground डंजन्स के खिलाफ एक खतरनाक war लड़ी,",
+      "caps": "FOR *DECADES | FOUGHT A *BRUTAL WAR"
+    },
+    {
+      "text": "और आखिर में ऊपर वाले soldiers यह जंग जीत गए।",
+      "caps": "SURFACE *TROOPS | CLAIMED *VICTORY"
+    },
+    {
+      "text": "हारने के बाद डंजन मास्टर्स ने gates खोले और सारे prisoners को छोड़ दिया,",
+      "caps": "OPENED THE *GATES | FREED EVERY *CAPTIVE"
+    },
+    {
+      "text": "जिनमें वो छोटे बच्चे भी थे जो नीचे monsters का दूध पीकर बड़े हुए।",
+      "caps": "ORPHANED *BABIES | MONSTER *MILK"
+    },
+    {
+      "text": "इनके पास insane superhuman power थी, इसलिए लोगों ने इन्हें डंजन बेबीज़ नाम दिया।",
+      "caps": "INSANE *POWER | *DUNGEON BABIES"
+    },
+    {
+      "text": "बाकी सब बच्चे डंजन्स वापस जाने के लिए पागल थे, लेकिन किम जिन-वू दूर रहा।",
+      "caps": "CRAVED *DUNGEONS | JIN-WOO STAYED *AWAY"
+    },
+    {
+      "text": "वो कभी अंदर गया ही नहीं, तो किसी को उसकी real power का अंदाज़ा भी नहीं था।",
+      "caps": "NEVER *ENTERED | REAL POWER *UNKNOWN"
+    },
+    {
+      "text": "पर पैसों की problem थी, तो वो एक filming crew को Floor One घुमाने ले गया।",
+      "caps": "NEEDED *MONEY | GUIDED *FILMING CREW"
+    },
+    {
+      "text": "उसका बस एक simple rule था, अंदर कुछ भी हो, gun मत चलाना।",
+      "caps": "SIMPLE *RULE | NEVER *SHOOT HERE"
+    },
+    {
+      "text": "थोड़ी देर में अंधेरे से एक घायल monster रेंगता हुआ बाहर निकला।",
+      "caps": "WOUNDED *BEAST | FROM THE *DARK"
+    },
+    {
+      "text": "Shoot मत करना! जिन-वू चिल्लाया, वरना गोली की आवाज़ सारे monsters को बुला लेगी।",
+      "caps": "DON'T *SHOOT! | ATTRACTS *PREDATORS"
+    },
+    {
+      "text": "पर overconfident guards ने उसकी एक नहीं सुनी, और सीधा firing शुरू कर दी।",
+      "caps": "IGNORED *WARNING | OPENED *RIFLE FIRE!"
+    },
+    {
+      "text": "जब monster गिर गया, तो वो लालची guards मज़ाक उड़ाकर हंसने लगे।",
+      "caps": "BEAST *DROPPED | GUARDS *LAUGHED IT OFF"
+    },
+    {
+      "text": "तभी पूरे tunnel में एक भयानक दहाड़ गूंजी, सारे बड़े शिकारियों ने गोली सुन ली थी।",
+      "caps": "TERRIFYING *ROAR | PREDATORS *HEARD"
+    },
+    {
+      "text": "लालची guards extra cash कमाने वहीं रुक गए, तो जिन-वू चुपचाप आगे निकल गया।",
+      "caps": "GREEDY *GUARDS STAYED | JIN-WOO *WALKED OUT"
+    },
+    {
+      "text": "Monster swarm पहुंचने से पहले, वो camera team को लेकर exit की तरफ भागा।",
+      "caps": "RUSHED FOR *EXIT | BEFORE THE *SWARM"
+    },
+    {
+      "text": "पीछे से आती bullets की आवाज़ कुछ सेकंड में चीखों में बदल गई।",
+      "caps": "GUNSHOTS *SHATTERED | TURNED INTO *SCREAMS"
+    },
+    {
+      "text": "अचानक, निचले floor का एक giant Wolf-Monkey सीधा उन पर टूट पड़ा!",
+      "caps": "ALPHA *WOLF-MONKEY | *AMBUSHED THEM!"
+    },
+    {
+      "text": "एक ही bite में उस monster ने उनके teammate को camera के सामने मार डाला।",
+      "caps": "ONE SAVAGE *BITE | CRUSHED ON *CAMERA"
+    },
+    {
+      "text": "कोई रास्ता नहीं बचा, तो जिन-वू की आंखों में अजीब blue glow चमक उठा।",
+      "caps": "NO ESCAPE *LEFT | EYES *GLOWED BLUE"
+    },
+    {
+      "text": "लड़की को पीछे बचाते हुए, उसने बस एक पुराना jungle चाकू निकाला।",
+      "caps": "SHIELDED *HER | BLUNT JUNGLE *BLADE"
+    },
+    {
+      "text": "उसकी नज़र सीधी monster के गले पर लॉक हुई, Weakness Detected!",
+      "caps": "LOCKED ON *THROAT | *WEAKNESS DETECTED!"
+    },
+    {
+      "text": "पलक झपकते ही, जिन-वू ने हवा में उछलकर उस giant beast को काट दिया!",
+      "caps": "BLINK OF AN *EYE | *SLICED IN MIDAIR!"
+    },
+    {
+      "text": "उसके कंधे पर चढ़कर उसने सीधा चाकू उसके दिमाग में उतार दिया।",
+      "caps": "VAULTED *UP | STEEL THROUGH *SKULL!"
+    },
+    {
+      "text": "लड़की को कंधे पर उठाकर वो crazy डंजन बेबी speed से वहां से भाग निकला।",
+      "caps": "GRABBED *HER | *MONSTROUS SPEED"
+    },
+    {
+      "text": "रोते हुए उसने पूछा, इतनी power थी तो बाकी guards को मरने के लिए क्यों छोड़ा?",
+      "caps": "WHY *ABANDON THEM | IF SO *STRONG?"
+    },
+    {
+      "text": "मैं एक guide हूं, bodyguard नहीं, जिन-वू ने cold होकर जवाब दिया।",
+      "caps": "HIRED AS *GUIDE | NOT A *GUARD"
+    },
+    {
+      "text": "वो लोग मेरी बात नहीं माने इसलिए मरे, और तुम्हें बस अपनी बाकी payment के लिए बचाया।",
+      "caps": "IGNORED *ORDERS | ONLY SAVED *PAY"
+    },
+    {
+      "text": "पर जैसे ही उसने बाहर ले जाने का promise किया, सामने चमकता snake symbol देख वह रुक गया!",
+      "caps": "FROZE *SUDDENLY | SNAKE *EMBLEM!"
+    },
+    {
+      "text": "वो गलती से एक hidden labyrinth में आ गए, और तुरंत उसके नीचे का floor टूट गया!",
+      "caps": "HIDDEN *LABYRINTH | FLOOR *COLLAPSED!"
+    },
+    {
+      "text": "टूटे हाथ के साथ किसी तरह बचकर वो एक पुराने snake altar के सामने जा गिरा।",
+      "caps": "BROKEN *ARM | ANCIENT SNAKE *ALTAR"
+    },
+    {
+      "text": "तभी पत्थर का वो giant snake ज़िंदा हुआ, और बड़े दांत उसके कंधे में गड़ा दिए!",
+      "caps": "STONE SNAKE *AWOKE | COLOSSAL *FANGS!"
+    },
+    {
+      "text": "लगभग मरने की हालत में, किस्मत ने उसे Naga के throne का मालिक चुन लिया।",
+      "caps": "FACING *DEATH | THE THRONE OF *NAGA"
+    }
+  ]
+}

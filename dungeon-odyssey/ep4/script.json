@@ -1,0 +1,100 @@
+{
+  "title": "Dungeon Odyssey — Episode 4 Conversational Hinglish (English Subtitles)",
+  "version": "2.1.0",
+  "voice": "hi-IN-MadhurNeural",
+  "rate": "+7%",
+  "pitch": "+2Hz",
+  "lead": 0.28,
+  "outro": 1.6,
+  "gap": 0.16,
+  "music": "dark",
+  "sources": [
+    "Dungeon Odyssey Manhwa Episode 4 (Tapas Official / Son Minwoo & Glump)"
+  ],
+  "lines": [
+    {
+      "text": "भाई, वो नीला Down Gem गायब होते ही हवा में एक नया message खुला,",
+      "caps": "BLUE GEM *VANISHED | SYSTEM *ALERT!"
+    },
+    {
+      "text": "सिस्टम ने इसे चढ़ावा मान लिया, अब चौबीस घंटे में Labyrinth की मरम्मत और बहत्तर घंटे में upgrade होगा!",
+      "caps": "OFFERED TO *ALTAR | SEVENTY-TWO *HOURS!"
+    },
+    {
+      "text": "जिन-वू का दिल बैठ गया, अभी तो लाखों की एक नई गाड़ी जितना पैसा खो दिया!",
+      "caps": "LOST A *CAR'S WORTH | HEART *SANK!"
+    },
+    {
+      "text": "तीन दिन बाद, लाल वाले Down Gem को अठारह मिलियन वॉन में बेचकर ह्युन-जी की शादी धूमधाम से हुई।",
+      "caps": "THREE DAYS *LATER | WEDDING *PAID!"
+    },
+    {
+      "text": "अपने कमरे में इंतज़ार करते हुए जैसे ही बहत्तर घंटे पूरे हुए, उसने सीधा Open Gate बोला!",
+      "caps": "UPGRADE *COMPLETE | *OPEN GATE!"
+    },
+    {
+      "text": "डंजन रैंक टू पर पहुंच गया, पर खतरा भी बढ़ गया, क्योंकि अब दूर के monsters इसे देख सकते हैं।",
+      "caps": "REACHED *RANK TWO | BEASTS CAN *DETECT!"
+    },
+    {
+      "text": "तभी दीवार के पीछे एक नया Naga Nest खुला, और धूल-मिट्टी के बीच भयानक आवाजें आने लगीं!",
+      "caps": "*NAGA NEST OPENED | MONSTER *SOUNDS!"
+    },
+    {
+      "text": "जिन-वू डरकर लड़ने को तैयार था कि कोई खूंखार सांप निकलेगा, पर बाहर आए छह छोटे-छोटे बच्चे!",
+      "caps": "BRACED FOR *BEASTS | SIX TINY *WORKERS!"
+    },
+    {
+      "text": "उसने सोचा चलो ठीक है, तीन workers को बाहर का map बनाने और बिना लड़े लूट लाने भेजा,",
+      "caps": "SENT THREE *SCOUTS | AVOID *FIGHTS!"
+    },
+    {
+      "text": "और बाकी तीन को दीवार तोड़कर एक नया Storage Room खोदने का काम दे दिया।",
+      "caps": "REMAINING *THREE | DIG A *STORAGE ROOM!"
+    },
+    {
+      "text": "कमाल की बात तो ये थी कि उन्होंने एक घंटे के अंदर पूरा नया कमरा खोद भी डाला!",
+      "caps": "UNDER AN *HOUR | STORAGE *COMPLETE!"
+    },
+    {
+      "text": "थोड़ी देर में एक नन्हा scout ढेर सारा सामान लादकर वापस लौटा, जिसे देख जिन-वू घबरा गया!",
+      "caps": "ONE RETURNED *LOADED | WHERE ARE THE *OTHERS?!"
+    },
+    {
+      "text": "पर जब जिन-वू ने चिंता की कि बाकी मारे तो नहीं गए, वो सुनकर उन नागा बच्चों का जोश बढ़ गया!",
+      "caps": "NO ONE *HURT | MORALE *BOOSTED!"
+    },
+    {
+      "text": "नन्हे नागा ने उसे एक हाथ से बना map दिया, जिससे पूरा Labyrinth Map अपडेट हो गया!",
+      "caps": "HANDED OVER *MAP | SYSTEM *UPDATED!"
+    },
+    {
+      "text": "साथ लाए बोरे में जंग के पुराने हथियार, और नीचे तीन छोटे-छोटे Down Gems भी चमक रहे थे!",
+      "caps": "ANCIENT *LOOT | MORE *DOWN GEMS?!"
+    },
+    {
+      "text": "वो खुश होकर तुरंत और gems लाने का order दे ही रहा था, कि वापस जाते वक्त वो एक पल रुका।",
+      "caps": "COLLECT *EVERY ONE | PAUSED AT *EXIT"
+    },
+    {
+      "text": "अगर मेरे जाने के बाद इस पर हमला हुआ तो इन छोटे बच्चों का क्या होगा?",
+      "caps": "WHAT IF *ATTACKED | WHILE I'M *GONE?!"
+    },
+    {
+      "text": "करोड़ों का लालच छोड़कर उसने सारे छोटे Down Gems भी नागा altar पर चढ़ा दिए!",
+      "caps": "CHOSE *POTENTIAL | SACRIFICED THE *GEMS!"
+    },
+    {
+      "text": "तभी उसे समझ आया कि पांच साल तक ऊपर की दुनिया में वो इतना बेचैन क्यों रहता था,",
+      "caps": "FIVE YEARS *ABOVE | NEVER FELT *RIGHT"
+    },
+    {
+      "text": "सच्चाई बस इतनी थी कि ऊपर की शांत ज़िंदगी उसे अंदर से बेहद बोर कर रही थी।",
+      "caps": "TRUTH WAS *SIMPLE | BORED *ABOVE GROUND"
+    },
+    {
+      "text": "हल्की मुस्कान के साथ जिन-वू बोल पड़ा, अब मैं और ज़्यादा नागा बुलाना चाहता हूं!",
+      "caps": "NEW *KING'S WISH | *SUMMON MORE NAGA!"
+    }
+  ]
+}
