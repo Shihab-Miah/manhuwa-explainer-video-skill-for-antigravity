@@ -5,7 +5,7 @@ When running `faceless-shorts` on Termux (`aarch64` Android, Python 3.14), `scri
 1. **Dependencies**
    - `pkg install -y ffmpeg python-numpy python-scipy`
    - `pip install edge-tts`
-   - *(Optional realistic SFX generation with [`earshot`](https://github.com/Leonxlnx/earshot), offline bank — no GPU/models)*: `pkg install -y python-soxr && pip install soundfile && pip install --no-deps "earshot @ git+https://github.com/Leonxlnx/earshot"` (uses pure Python/scipy when `numba` is absent; verify via `earshot doctor`, test with `earshot make "step on stone" -o test.wav`).
+   - *(Optional realistic SFX generation with [`earshot`](https://github.com/Leonxlnx/earshot), offline bank — no GPU/models)*: `pkg install -y python-soxr && pip install soundfile && pip install --no-deps "earshot @ git+https://github.com/Leonxlnx/earshot"` (uses pure Python/scipy when `numba` is absent; on Python 3.14 Android without `clang`/`objdump`, patch `soundfile.py`'s fallback `elif _sys.platform in ('linux', 'android'):` so `libsndfile.so` resolves; verify via `earshot doctor` + `earshot make "step on stone" -o test.wav`).
 2. **Offline Mihon `.cbz` Chapter Extraction**
    - Prefer local Mihon `.cbz` chapters when available (`python3 tools/extract_cbz.py --cbz "/storage/.../Chapter N.cbz" --out-raw ./raw --out-sheets ./sheets`). It automatically skips `1x1` tracking pixels and non-image HTML/SVG entries while preserving `160px` vertical overlap on tall strips.
 3. **Voiceover + Exact Word Timestamps (`edge-tts`)**
