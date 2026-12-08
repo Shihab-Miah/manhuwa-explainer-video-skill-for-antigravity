@@ -11,6 +11,6 @@ When running `faceless-shorts` on Termux (`aarch64` Android, Python 3.14), `scri
    - Convert MP3 to 24 kHz mono PCM via `ffmpeg`, trim silence, and map `WordBoundary` offsets directly into `data/lines.json` and `data/words.json` (no Whisper required).
 3. **Frame Capture via `browser_mcp` WebView**
    - Serve the project on `127.0.0.1` (outside `8767`, e.g. `18775`) via a local Node HTTP server accepting `POST /api/frame/:idx` and `POST /api/sheetframe/:idx`.
-   - Lock the tab (`browser_lock`), open `?capture=1` (`browser_open_url`), and stream frames via `browser_eval_js` using top-level `await` (never an IIFE) + `fetch('/api/frame/' + i, { method: 'POST', body: OP.frame(i / FPS, 0.92) })`.
-   - Keep `browser_eval_js` render loops to **~140–170 frames per batch** (lower `140` when ambient blur filters dominate) so each call finishes cleanly within the 32s evaluation timeout.
-   - Assemble contact sheets (`review/all.jpg`) and encode the final MP4 with `ffmpeg`.
+   - Lock the tab (`browser_lock`), open `?capture=1` (`browser_open_url`), and stream frames via `browser_eval_js` using top-level `await` (never an IIFE) with 4-way pipelined HTTP `POST` (`if (q.length >= 4) await q.shift(); q.push(fetch('/api/frame/' + i, { method: 'POST', body: OP.frame(i / FPS, 0.92) }))`).
+   - Because `drawPlate()` caches `img._amb` offscreen blur once per plate, each `browser_eval_js` batch reliably renders **~240–250 frames (~22–24s)** within the 32s evaluation timeout (drop to `220` if many animated speed-line shots dominate).
+   - Scan panel Y-bounds first with `python3 tools/scan_bounds.py ./raw`, assemble contact sheets (`review/all.jpg`), check square end-card crops (`aspect > 0.78`), and encode the final MP4 with `ffmpeg`.

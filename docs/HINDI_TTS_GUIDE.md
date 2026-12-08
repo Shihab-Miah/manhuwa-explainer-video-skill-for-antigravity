@@ -60,6 +60,7 @@ Keep everyday Hindi grammar, pronouns, connectives, and casual verbs in **Devana
 - `tools/tts.py` caches each line by SHA-1 (`voice + rate + pitch + text`) inside `data/tts_cache/`, inserts a `0.55s` delay between uncached API calls, and retries up to 6 times with exponential backoff (falling back to `+0Hz` pitch on final attempts) to eliminate intermittent Microsoft WebSocket `ConnectionClosedBeforeAudio (1006)` drops.
 - Prefer starting sentences with everyday Devanagari words/interjections (e.g., `"अरे shoot मत करना,"` instead of leading bare English words before Devanagari) when combining high-punctuation exclamations across scripts.
 
-### Rule 5: Trap English Loanwords (Always Listen Before Encoding!)
-- Always extract a preview slice from `data/narration.wav` and actually listen via `read_file` before running a 4,000-frame encode.
+### Rule 5: Trap English Loanwords & Lexical Hygiene (Always Listen Before Encoding!)
+- Always extract preview slices from `data/narration.wav` and actually listen via `read_file` before running a 4,000-frame encode.
 - English words whose silent/irregular spelling tricks `hi-IN-MadhurNeural`'s Devanagari letter-to-sound engine (for example `"dungeons"` -> mispronounced as *"daan-jians"*) should be written phonetically (`डंजन` / `डंजन्स` / `डंजन बेबीज़`), whereas words it handles crisply (`humans`, `underground`, `war`, `guards`, `overconfident`, `firing`, `floor`, `camera`, `speed`, `hidden labyrinth`, `snake altar`, `throne`) stay in crisp Latin script.
+- Watch out for subtle formal phrasing slipping into fast scripts: swap `नाग सिंहासन` -> `नागा थ्रोन`, `ऐलान किया` -> `कहा` / `बोल पड़ा`, `गैरहाज़िरी` -> `मेरे जाने के बाद`, `अकेला टाइम` -> `अकेले रहना`, and `सांसें थम गईं` -> `हालत खराब हो गई`.

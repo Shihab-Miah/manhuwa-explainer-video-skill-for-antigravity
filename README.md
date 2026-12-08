@@ -41,11 +41,14 @@ A complete, code-driven pipeline and skill pack for **AntiGem / Antigravity / Cl
     │       └── captions.js                # English exact match + Hindi->English clause sync
     └── tools/
         ├── scrape_strips.py               # Strip downloader + 5x2 labeled contact sheets
+        ├── scan_bounds.py                 # Fast Y-bound & white-gutter scanner prior to cropping
         ├── crop_plates.py                 # Lanczos + edge-preserving unsharp cropper
-        ├── tts.py                         # Unicode/Hindi `edge-tts` + WordBoundary extractor
+        ├── tts.py                         # Unicode/Hindi `edge-tts` + SHA-1 cache + WordBoundary
         ├── mix.py                         # 4-layer ducked voice/music/ambience/SFX mixer
         └── server_render.mjs              # Local WebView HTTP bridge + FFmpeg encoder
 ```
+
+> **Live Multi-Chapter Production Example:** Check out the [`dungeon-odyssey`](https://github.com/Shihab-Miah/manhuwa-explainer-video-skill-for-antigravity/tree/dungeon-odyssey) branch for complete real-world Episode 1–5 scripts, crop coordinates, shot sequencers, and chapter READMEs!
 
 ---
 
@@ -74,7 +77,7 @@ python3 tools/scrape_strips.py --url "<PUBLIC_FREE_EPISODE_URL>" --out-raw ./raw
 Read all `sheets/sheet_*.jpg` in full sequence so **no plot turn, visual gag, or cliffhanger is missed**.
 
 ### 4. Crop Clean Bubble-Free Plates & Sharpen
-Define `crops.json` as `[["p01_intro", "p002.jpg", "crop=iw:ih:0:0"], ...]` ensuring zero cut-off speech bubbles or subtitles remain, then run:
+Scan non-white vertical artwork bands first (`python3 tools/scan_bounds.py ./raw`) so crops avoid blank white webtoon gutters and 1px height rounding issues, define `crops.json` (`crop=iw:ih:0:0` or `crop=940:ih-Y:0:Y` for full tails), and run:
 ```bash
 python3 tools/crop_plates.py ./raw crops.json
 ```
@@ -85,7 +88,7 @@ Copy `script.sample.json` -> `script.json` following [`docs/HINDI_TTS_GUIDE.md`]
 ```bash
 python3 tools/tts.py .
 ```
-Inspect `data/words.txt` and `data/narration.wav` (listen to verify natural Hinglish flow before rendering video!).
+Inspect `data/words.txt` and listen to slices of `data/narration.wav` to verify natural Hinglish flow before rendering video.
 
 ### 6. Build `src/shots.js`, Verify & Mix Audio
 Rename `src/shots.sample.js` -> `src/shots.js`, declare `ASSETS` and context-matched `mkPlate` cuts, then launch the render server:
@@ -94,14 +97,18 @@ PORT=18775 node tools/server_render.mjs serve
 ```
 In WebView / headless Chrome:
 1. Open `http://127.0.0.1:18775/index.html?capture=1` and wait for `window.OP.ready === true`.
-2. Push cues (`POST /api/cues`), run `python3 tools/mix.py .` to synthesize `data/mix.wav`.
+2. Push `{ duration: OP.duration(), meta: OP.meta(), cues: OP.cues() }` (`POST /api/cues`), then run `python3 tools/mix.py .` to synthesize `data/mix.wav`.
 3. Capture sample sheet frames (`POST /api/sheetframe/:i`) -> `node tools/server_render.mjs sheet 11` -> visually inspect `review/all.jpg` and key full-size frames per [`docs/VISUAL_QA_CHECKLIST.md`](docs/VISUAL_QA_CHECKLIST.md).
-4. Push all `Math.ceil(OP.duration() * 30)` frames in **140–170 frame batches** (`POST /api/frame/:i`) to avoid WebView eval timeouts.
+4. Push all `Math.ceil(OP.duration() * 30)` frames in **240–250 frame pipelined batches** (`POST /api/frame/:i` with 4-in-flight `fetch` calls; `img._amb` backdrop cache keeps each batch around ~22–24s).
 5. Encode final `1080x1920` MP4:
    ```bash
    node tools/server_render.mjs encode MySeries_Ep1_V1.0.0_YYYYMMDD_HHMM.mp4
    ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate renders/MySeries_Ep1_V1.0.0_YYYYMMDD_HHMM.mp4
    ```
+
+### YouTube Publishing Notes (Shorts vs. Long-Form Compilations)
+- **YouTube Shorts Threshold (`<= 3:00` / `180 s`):** Vertical `9:16` episodes `<= 180s` qualify for YouTube Shorts; episodes exceeding `3:00` automatically upload as standard long-form videos. Remember that Shorts **longer than 60s** with third-party Content ID claims are blocked globally—our procedural `mix.py` audio avoids third-party music claims.
+- **Merging Multi-Chapter Compilations:** Because all episodes share identical H.264/AAC specs (`1080x1920`, `30 fps`, `yuv420p`, `48 kHz`), `ffmpeg -f concat` merges chapters effortlessly with zero quality loss. Strip duplicate *"To be continued..."* cards and add chapter timestamps (plus optional `16:9` horizontal padded framing for desktop/TV binge sessions).
 
 ---
 
