@@ -1,0 +1,144 @@
+{
+  "duration": 64.41,
+  "meta": {},
+  "cues": [
+    {
+      "t": 0.75,
+      "type": "riser",
+      "dur": 1.0,
+      "gain": 0.8
+    },
+    {
+      "t": 4.354,
+      "type": "shutter",
+      "dur": 0.14,
+      "gain": 1.0
+    },
+    {
+      "t": 10.022,
+      "type": "shutter",
+      "dur": 0.14,
+      "gain": 1.0
+    },
+    {
+      "t": 11.272,
+      "type": "pop",
+      "dur": 0.25,
+      "gain": 0.9
+    },
+    {
+      "t": 16.234,
+      "type": "shutter",
+      "dur": 0.14,
+      "gain": 1.0
+    },
+    {
+      "t": 17.484,
+      "type": "chime",
+      "dur": 1.0,
+      "gain": 1.0
+    },
+    {
+      "t": 19.484,
+      "type": "chime",
+      "dur": 1.0,
+      "gain": 0.8
+    },
+    {
+      "t": 26.544,
+      "type": "shutter",
+      "dur": 0.14,
+      "gain": 1.0
+    },
+    {
+      "t": 27.294,
+      "type": "pop",
+      "dur": 0.25,
+      "gain": 0.8
+    },
+    {
+      "t": 32.355,
+      "type": "shutter",
+      "dur": 0.14,
+      "gain": 1.0
+    },
+    {
+      "t": 33.105,
+      "type": "crunch",
+      "dur": 0.45,
+      "gain": 1.0
+    },
+    {
+      "t": 37.341,
+      "type": "shutter",
+      "dur": 0.14,
+      "gain": 1.0
+    },
+    {
+      "t": 38.091,
+      "type": "chime",
+      "dur": 1.0,
+      "gain": 0.9
+    },
+    {
+      "t": 39.591,
+      "type": "pop",
+      "dur": 0.25,
+      "gain": 0.8
+    },
+    {
+      "t": 43.05,
+      "type": "shutter",
+      "dur": 0.14,
+      "gain": 1.0
+    },
+    {
+      "t": 43.8,
+      "type": "pop",
+      "dur": 0.25,
+      "gain": 0.9
+    },
+    {
+      "t": 45.3,
+      "type": "pop",
+      "dur": 0.25,
+      "gain": 0.8
+    },
+    {
+      "t": 49.325,
+      "type": "shutter",
+      "dur": 0.14,
+      "gain": 1.0
+    },
+    {
+      "t": 50.575,
+      "type": "riser",
+      "dur": 1.0,
+      "gain": 0.8
+    },
+    {
+      "t": 55.956,
+      "type": "shutter",
+      "dur": 0.14,
+      "gain": 1.0
+    },
+    {
+      "t": 56.706,
+      "type": "footsteps",
+      "dur": 0.95,
+      "gain": 0.8
+    },
+    {
+      "t": 60.772,
+      "type": "shutter",
+      "dur": 0.14,
+      "gain": 1.0
+    },
+    {
+      "t": 61.522,
+      "type": "chime",
+      "dur": 1.0,
+      "gain": 0.9
+    }
+  ]
+}

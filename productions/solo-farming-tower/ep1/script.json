@@ -1,0 +1,25 @@
+{
+  "title": "Solo Farming In The Tower — Chapter 1",
+  "version": "V1.0.0",
+  "voice": "hi-IN-MadhurNeural",
+  "rate": "+7%",
+  "pitch": "+2Hz",
+  "lead": 0.6,
+  "outro": 1.0,
+  "gap": 0.35,
+  "music": "dark_cavern_drone",
+  "sources": ["Chapter 1_9b2e73.cbz"],
+  "lines": [
+    { "text": "एक अजीब से टावर में फंसा एक आम सियोल लड़का, सेजुन।", "caps": "A COMMON | SEOUL | BOY TRAPPED | IN A STRANGE | TOWER" },
+    { "text": "वह खेती करने लगा, नकद फसल उगाने लगा, और मॉन्स्टर क्वेस्ट क्लियर करने लगा।", "caps": "HE STARTED | FARMING | GROWING CASH | CROPS | CLEARING | MONSTER | QUESTS" },
+    { "text": "एक दिन उसे मिला एक भटकता हुआ मर्चेंट कैट, जो चमत्कारी चेरी टमाटर बेच रहा था।", "caps": "ONE DAY | HE MET | A WANDERING | MERCHANT CAT | SELLING | MIRACULOUS | CHERRY TOMATOES" },
+    { "text": "वहां दिखाया गया एक चेरी टमाटर जो +0.1 MP देता है 10 मिनट के लिए, 10 किलो फैट घटाता है, और 30 दिन तक चलता है।", "caps": "MAGICAL CHERRY | TOMATO | PLUS | POINT ONE | MP | FOR | TEN | MINUTES" },
+    { "text": "सेजुन ने 250 से 300 टमाटर खरीद लिए और एक हनी बी दोस्त बना लिया।", "caps": "SEJUN BOUGHT | TWO FIFTY | TO | THREE HUNDRED | TOMATOES | AND MADE | A HONEY BEE | FRIEND" },
+    { "text": "उन्होंने मिलकर एक वाइटैलिटी ड्रिंक बनाया: हनी मिक्स चेरी टोमेटो जूस।", "caps": "VITALITY DRINK | HONEY MIX | CHERRY TOMATO | JUICE" },
+    { "text": "सफेद खरगोशों के साथ उसने जूस पिया और कहा, 'ऐसी ही जिंदगी होनी चाहिए!'", "caps": "WITH WHITE | RABBITS | HE DRANK | THE JUICE | AND SAID | THIS IS | HOW LIFE | SHOULD BE" },
+    { "text": "फिर आई एक क्वेस्ट: टावर के मैनेजरों को हनी वाटर बांटो, कोई इनाम नहीं, सिर्फ निराशा।", "caps": "A QUEST | DISTRIBUTE HONEY | WATER TO | TOWER MANAGERS | NO | REWARD | JUST | DISAPPOINTMENT" },
+    { "text": "मर्चेंट कैट वापस आया टावर कॉइन्स के साथ, और सेजुन ने उसे एक घंटे का सीईओ बना दिया।", "caps": "THE MERCHANT CAT | CAME BACK | WITH TOWER | COINS | AND SEJUN | MADE HIM | CEO | FOR AN HOUR" },
+    { "text": "अंत में एक ब्लैक रैबिट वर्कर आया और कहा, supplies रीफिल करो।", "caps": "A BLACK RABBIT | WORKER | SHOWED UP | AND SAID | REFILL THE | SUPPLIES" },
+    { "text": "सेजुन का मकसद साफ था: और पैसा कमाना है।", "caps": "SEJUN'S | GOAL WAS | CLEAR | EARN | MORE | MONEY" }
+  ]
+}

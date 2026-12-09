@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solo Farming In The Tower — Chapter 1 Renderer</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #000; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; }
+  #cv { width: 100vw; height: 100vh; max-width: 1080px; max-height: 1920px; object-fit: contain; background: #000; }
+  #hud { position: absolute; top: 10px; left: 10px; color: #4FCEE8; font-family: 'Inter', sans-serif; font-size: 14px; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="hud">OP_READY: <span id="status">loading…</span></div>
+<canvas id="cv" width="1080" height="1920"></canvas>
+
+<script type="module">
+  import { W, H } from './src/core/lib.js';
+  // scriptData injected from script.json
+  window.scriptData = null;
+
+  // Load script.json first, then main renderer
+  async function bootstrap() {
+    try {
+      const res = await fetch('script.json');
+      const script = await res.json();
+      window.scriptData = script;
+    } catch (e) {
+      console.warn('script.json not loaded', e);
+      window.scriptData = { lines: [] };
+    }
+    await import('./src/main.js');
+    const status = document.getElementById('status');
+    status.textContent = 'ready';
+    status.style.color = '#4FCEE8';
+  }
+  bootstrap();
+</script>
+</body>
+</html>
